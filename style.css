@@ -58,6 +58,21 @@ button:hover { background: #183f2d; }
 
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
+.task-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.task-filters button[aria-pressed="false"] {
+  color: var(--green);
+  background: #fff;
+  border-color: var(--border);
+}
+
+.task-filters button[aria-pressed="false"]:hover { background: #eef4ef; }
+
 #task-status { color: #4d6457; }
 
 #task-list { list-style: none; margin: 0; padding: 0; }
@@ -67,6 +82,9 @@ button:hover { background: #183f2d; }
   padding: 0.65rem 0;
   border-top: 1px solid var(--border);
 }
+
+/* The task row normally uses flex, so explicitly hide filtered rows. */
+.task[hidden] { display: none; }
 
 .task-label { min-width: 0; cursor: pointer; }
 
