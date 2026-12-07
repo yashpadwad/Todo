@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="todo">
+    <h1>My tasks</h1>
+
+    <form id="task-form">
+      <label for="task-input">New task</label>
+      <div class="task-entry">
+        <input id="task-input" type="text" placeholder="What needs doing?" required>
+        <button type="submit">Add task</button>
+      </div>
+    </form>
+
+    <p id="task-status" role="status">No tasks yet.</p>
+    <ul id="task-list" aria-label="Tasks"></ul>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task-label">
+        <input type="checkbox">
+        <span class="task-title"></span>
+      </label>
+      <button class="delete-task" type="button">Delete</button>
+    </li>
+  </template>
+</body>
+</html>
