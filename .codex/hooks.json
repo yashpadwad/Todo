@@ -1,5 +1,18 @@
 {
   "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .codex/hooks/format-changes.cjs",
+            "timeout": 30,
+            "statusMessage": "Formatting changed files"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
@@ -8,6 +21,12 @@
             "command": "node .codex/hooks/check-app.cjs",
             "timeout": 10,
             "statusMessage": "Checking ToDo JavaScript"
+          },
+          {
+            "type": "command",
+            "command": "node .codex/hooks/format-changes.cjs",
+            "timeout": 30,
+            "statusMessage": "Formatting changed files"
           }
         ]
       }
