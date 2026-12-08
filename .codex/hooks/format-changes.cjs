@@ -1,3 +1,4 @@
+//Prettier hook for formatting changed files in a Git repository.
 const { execFileSync, spawnSync } = require('node:child_process');
 const { lstatSync, realpathSync } = require('node:fs');
 const { extname, resolve } = require('node:path');
