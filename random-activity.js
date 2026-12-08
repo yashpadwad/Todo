@@ -1,0 +1,25 @@
+const activities = [
+  'Take a photo walk',
+  'Try a new recipe',
+  'Sketch something nearby',
+  'Explore a local park',
+];
+
+function pickActivity(options) {
+  const index = Math.floor(Math.random() * options.length);
+  return options[index];
+}
+
+console.log('Weekend idea: ' + pickActivity(activities));
+
+function showBonusActivity() {
+  if (Math.random() < 0.5) {
+    console.log('Bonus idea: ' + pickActivity(activities));
+  }
+}
+showBonusActivity();
+
+function showActivityCount() {
+  console.log('Available activities: ' + activities.length);
+}
+showActivityCount();

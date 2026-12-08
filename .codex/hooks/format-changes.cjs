@@ -1,4 +1,4 @@
-//Prettier hook for formatting changed files in a Git repository.
+// Prettier hook for formatting changed files in a Git repository.
 const { execFileSync, spawnSync } = require('node:child_process');
 const { lstatSync, realpathSync } = require('node:fs');
 const { extname, resolve } = require('node:path');
@@ -23,52 +23,59 @@ function gitFiles(args) {
     .filter(Boolean);
 }
 
-try {
-  // NUL-separated paths preserve spaces. HEAD includes staged and unstaged changes.
-  const changed = new Set([
-    ...gitFiles([
-      'diff',
-      '--name-only',
-      '--diff-filter=ACMRT',
-      '-z',
-      'HEAD',
-      '--',
-    ]),
-    ...gitFiles(['ls-files', '--others', '--exclude-standard', '-z']),
-  ]);
-  const files = [];
-  for (const path of changed) {
-    if (!extensions.has(extname(path).toLowerCase())) continue;
+function formatChangedFiles(timeout = 7500) {
+  try {
+    // NUL-separated paths preserve spaces. HEAD includes staged and unstaged changes.
+    const changed = new Set([
+      ...gitFiles([
+        'diff',
+        '--name-only',
+        '--diff-filter=ACMRT',
+        '-z',
+        'HEAD',
+        '--',
+      ]),
+      ...gitFiles(['ls-files', '--others', '--exclude-standard', '-z']),
+    ]);
+    const files = [];
+    for (const path of changed) {
+      if (!extensions.has(extname(path).toLowerCase())) continue;
 
-    const file = resolve(root, path);
-    // Skip deleted files and links. Format only the paths Git actually listed.
-    if (
-      lstatSync(file, { throwIfNoEntry: false })?.isFile() &&
-      realpathSync(file) === file
-    ) {
-      files.push(file);
+      const file = resolve(root, path);
+      // Skip deleted files and links. Format only the paths Git actually listed.
+      if (
+        lstatSync(file, { throwIfNoEntry: false })?.isFile() &&
+        realpathSync(file) === file
+      ) {
+        files.push(file);
+      }
     }
-  }
 
-  if (files.length) {
+    if (!files.length) {
+      return 'Prettier hook found no eligible files.';
+    }
+
     // Call the pinned CLI directly so Windows needs no npm shell wrapper.
     const prettier = resolve(root, 'node_modules/prettier/bin/prettier.cjs');
     const result = spawnSync(
       process.execPath,
       [prettier, '--write', '--ignore-unknown', ...files],
-      {
-        cwd: root,
-        encoding: 'utf8',
-        timeout: 25000,
-      },
+      { cwd: root, encoding: 'utf8', timeout },
     );
     if (result.status !== 0) {
       throw new Error(
         result.error?.message || result.stderr?.trim() || 'Prettier failed.',
       );
     }
+
+    return `Prettier ran on ${files.length} file(s).`;
+  } catch (error) {
+    return `Prettier hook could not finish: ${error.message}`;
   }
-} catch (error) {
-  // Report failures without blocking the Codex turn.
-  console.log(JSON.stringify({ systemMessage: `Prettier: ${error.message}` }));
 }
+
+if (require.main === module) {
+  console.log(JSON.stringify({ systemMessage: formatChangedFiles(25000) }));
+}
+
+module.exports = { formatChangedFiles };
