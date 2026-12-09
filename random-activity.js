@@ -10,7 +10,7 @@ function pickActivity(options) {
   return options[index];
 }
 
-console.log('Weekend idea: ' + pickActivity(activities));
+console.log('        Weekend idea: ' + pickActivity(activities));
 
 function showBonusActivity() {
   if (Math.random() < 0.5) {
@@ -23,3 +23,14 @@ function showActivityCount() {
   console.log('Available activities: ' + activities.length);
 }
 showActivityCount();
+
+function showLastActivity() {
+  console.log('Last idea: ' + activities.at(-1));
+}
+showLastActivity();
+
+function showFirstActivity() {
+  console.log('First idea: ' + activities[0]);
+}
+showFirstActivity();
+console.log('test 2');
