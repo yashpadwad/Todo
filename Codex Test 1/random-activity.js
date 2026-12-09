@@ -33,4 +33,4 @@ function showFirstActivity() {
   console.log('First idea: ' + activities[0]);
 }
 showFirstActivity();
-console.log('test 2');
+console.log('test 4');

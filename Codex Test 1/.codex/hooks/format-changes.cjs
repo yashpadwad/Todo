@@ -25,17 +25,26 @@ function gitFiles(args) {
 
 function formatChangedFiles(timeout = 7500) {
   try {
-    // NUL-separated paths preserve spaces. HEAD includes staged and unstaged changes.
+    // Use app-relative paths. NUL separators preserve spaces in filenames.
     const changed = new Set([
       ...gitFiles([
         'diff',
         '--name-only',
+        '--relative',
         '--diff-filter=ACMRT',
         '-z',
         'HEAD',
         '--',
+        '.',
       ]),
-      ...gitFiles(['ls-files', '--others', '--exclude-standard', '-z']),
+      ...gitFiles([
+        'ls-files',
+        '--others',
+        '--exclude-standard',
+        '-z',
+        '--',
+        '.',
+      ]),
     ]);
     const files = [];
     for (const path of changed) {
