@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/Codex Test 1/.codex/hooks/format-changes.cjs\"",
+            "command": "node .codex/hooks/format-changes.cjs",
             "timeout": 30,
             "statusMessage": "Formatting changed files"
           }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/Codex Test 1/.codex/hooks/check-app.cjs\"",
+            "command": "node .codex/hooks/check-app.cjs",
             "timeout": 10,
             "statusMessage": "Checking ToDo JavaScript"
           }

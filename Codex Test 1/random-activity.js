@@ -31,6 +31,8 @@ showLastActivity();
 
 function showFirstActivity() {
   console.log('First idea: ' + activities[0]);
+  console.log('Prettier hook test');
+  console.log('Nested hook test');
 }
 showFirstActivity();
-console.log('test 4');
+console.log('test 7');
