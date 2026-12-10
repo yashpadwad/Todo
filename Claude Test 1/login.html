@@ -4,51 +4,116 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Log in · ToDo</title>
-    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="login.css" />
   </head>
   <body>
-    <main class="todo login">
-      <h1>Log in</h1>
-      <p class="login-intro">Welcome back. Sign in to see your tasks.</p>
+    <div class="shell">
+      <aside class="brand-panel" aria-hidden="true">
+        <div class="brand">
+          <span class="brand-mark">✓</span>
+          <span class="brand-name">ToDo</span>
+        </div>
+        <div class="brand-copy">
+          <h2>Plan less.<br />Do more.</h2>
+          <p>Everything you need to get through the day, in one calm list.</p>
+        </div>
+        <ul class="brand-points">
+          <li>Organise tasks in seconds</li>
+          <li>Pick up where you left off</li>
+          <li>Stay focused on what matters</li>
+        </ul>
+      </aside>
 
-      <!-- No backend yet: point action at the real login endpoint when one exists. -->
-      <form id="login-form" class="login-form" method="post" action="/login">
-        <div class="field">
-          <label for="login-email">Email</label>
-          <input
-            id="login-email"
-            name="email"
-            type="email"
-            autocomplete="username"
-            required
-          />
+      <main class="login">
+        <div class="brand brand-mobile">
+          <span class="brand-mark">✓</span>
+          <span class="brand-name">ToDo</span>
         </div>
 
-        <div class="field">
-          <div class="field-header">
-            <label for="login-password">Password</label>
-            <a href="#">Forgot password?</a>
+        <h1>Welcome back</h1>
+        <p class="login-intro">Sign in to see your tasks.</p>
+
+        <!-- No backend yet: point action at the real login endpoint when one exists. -->
+        <form id="login-form" class="login-form" method="post" action="/login">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 6h16v12H4z M4 7l8 6 8-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="username"
+                required
+              />
+            </div>
           </div>
-          <input
-            id="login-password"
-            name="password"
-            type="password"
-            autocomplete="current-password"
-            minlength="8"
-            required
-          />
-        </div>
 
-        <label class="remember">
-          <input name="remember" type="checkbox" />
-          Keep me logged in
-        </label>
+          <div class="field">
+            <div class="field-header">
+              <label for="login-password">Password</label>
+              <a href="#">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect
+                  x="5"
+                  y="11"
+                  width="14"
+                  height="9"
+                  rx="2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M8 11V8a4 4 0 0 1 8 0v3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+              </svg>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                placeholder="At least 8 characters"
+                autocomplete="current-password"
+                minlength="8"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="toggle-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+          </div>
 
-        <button type="submit">Log in</button>
-      </form>
+          <label class="remember">
+            <input name="remember" type="checkbox" />
+            Keep me logged in
+          </label>
 
-      <p class="login-footer">New here? <a href="#">Create an account</a></p>
-    </main>
+          <button type="submit" class="submit">Log in</button>
+        </form>
+
+        <p class="login-footer">New here? <a href="#">Create an account</a></p>
+      </main>
+    </div>
+    <script src="login.js"></script>
   </body>
 </html>

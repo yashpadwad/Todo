@@ -15,9 +15,12 @@ process.stdin.on("end", () => {
     "bin",
     "prettier.cjs",
   );
-  execFileSync(
+  const out = execFileSync(
     process.execPath,
-    [prettier, "--write", "--ignore-unknown", file],
-    { stdio: "inherit" },
+    [prettier, "--write", "--ignore-unknown", "--no-color", file],
+    { encoding: "utf8" },
+  );
+  console.log(
+    JSON.stringify({ systemMessage: `Prettier hook: ${out.trim()}` }),
   );
 });
